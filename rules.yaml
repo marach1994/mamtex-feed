@@ -1,0 +1,163 @@
+# =============================================================================
+# Google Nákupy feed — konfigurace transformací
+# Náhrada za Mergado projekt ID 22970 (mamtex.cz)
+# =============================================================================
+
+feed_url: "https://www.mamtex.cz/google/export/products.xml"
+
+# Pravidlo "Store code" (priorita 54) — konstanta pro všechny produkty
+store_code: "Mamtex Brno"
+
+# g:custom_label_1 (priorita 53) — kopíruje hodnotu g:product_type
+# Toto je řízeno přímo v transform.py, zde není potřeba nastavovat
+
+# Metráž — jednotková cena (pravidla 137845, 1784631)
+unit_pricing_base_measure: "1 m"
+unit_pricing_measure: "1 m"
+
+# -----------------------------------------------------------------------------
+# Barvy — g:color (aplikují se v pořadí, poslední shoda vyhraje)
+# Odpovídá prioritám 3–27 v Mergado
+# -----------------------------------------------------------------------------
+colors:
+  - keyword: "ČERN"        # priority 3  — title ~ "ČERN"
+    value: "Černá"
+  - keyword: "bíl"         # priority 10 — title CONTAINS "bíl"
+    value: "Bílá"
+  - keyword: "hněd"        # priority 11 — title CONTAINS "hněd"
+    value: "Hnědá"
+  - keyword: "zlat"        # priority 12 — title CONTAINS "zlat"
+    value: "Zlatá"
+  - keyword: "oran"        # priority 13 — title CONTAINS "oran"
+    value: "Oranžová"
+  - keyword: "smetan"      # priority 14 — title CONTAINS "smetan"
+    value: "Smetanová"
+  - keyword: "modr"        # priority 15 — title CONTAINS "modr"
+    value: "Modrá"
+  - keyword: "žlut"        # priority 16 — title CONTAINS "žlut"
+    value: "Žlutá"
+  - keyword: "fial"        # priority 17 — title CONTAINS "fial"
+    value: "Fialová"
+  - keyword: "mint"        # priority 18 — title CONTAINS "mint"
+    value: "Mint"
+  - keyword: "béžov"       # priority 19 — title CONTAINS "béžov"
+    value: "Béžová"
+  - keywords:              # priority 20 — title CONTAINS "černobí" OR "černo bíl"
+      - "černobí"
+      - "černo bíl"
+    value: "Černobílá"
+  - keyword: "šed"         # priority 21 — title CONTAINS "šed"
+    value: "Šedá"
+  - keyword: "khak"        # priority 22 — title CONTAINS "khak"
+    value: "Khaki"
+  - keyword: "bord"        # priority 23 — title CONTAINS "bord" AND NOT "bordurou"
+    value: "Bordó"
+    exclude: "bordurou"
+  - keyword: "červe"       # priority 24 — title CONTAINS "červe"
+    value: "Červená"
+  - keyword: "tyrkys"      # priority 25 — title CONTAINS "tyrkys"
+    value: "Tyrkysová"
+  - keyword: "růžo"        # priority 26 — title CONTAINS "růžo"
+    value: "Růžová"
+  - keyword: "zelen"       # priority 27 — title CONTAINS "zelen"
+    value: "Zelená"
+
+# -----------------------------------------------------------------------------
+# Výrobci šicích strojů — g:brand (detekce z titulku, priority 4–9)
+# -----------------------------------------------------------------------------
+brands:
+  - keyword: "Janome"
+    value: "Janome"
+  - keyword: "Brother"
+    value: "Brother"
+  - keyword: "Pfaff"
+    value: "Pfaff"
+  - keyword: "Husqvarna"
+    value: "Husqvarna"
+  - keyword: "Singer"
+    value: "Singer"
+  - keyword: "Texi"
+    value: "Texi"
+
+# -----------------------------------------------------------------------------
+# Materiály — g:material (v pořadí priorit 2, 28–31)
+# match: "url" | "title" | "product_type"
+# operator: "contains" (výchozí) | "equals" | "contains_any"
+# -----------------------------------------------------------------------------
+material_rules:
+  - match: url             # priority 2 — link ~ "teplakovina"
+    keyword: "teplakovina"
+    value: "Teplákovina"
+
+  - match: product_type    # priority 28 — g:product_type = "Metrový textil > Bavlněné režné látky"
+    keyword: "Metrový textil > Bavlněné režné látky"
+    operator: equals
+    value: "Bavlna režná"
+
+  - match: title           # priority 29 — title CONTAINS "bamb"
+    keyword: "bamb"
+    value: "Bambus"
+
+  - match: product_type    # priority 30 — g:product_type CONTAINS ...
+    keywords:
+      - "Bavlněný úplet"
+      - "náplety"
+      - "Fáčovina"
+      - "Sypkovina"
+    operator: contains_any
+    value: "Bavlna"
+
+  - match: product_type    # priority 31 — g:product_type CONTAINS ...
+    keywords:
+      - "BAVLNĚNÉ TKANINY VZOROVANÉ"
+      - "BAVLNĚNÉ TKANINY JEDNOBAREVNÉ"
+    operator: contains_any
+    value: "Bavlna"
+
+
+# -----------------------------------------------------------------------------
+# Vzory — g:pattern (aplikují se v pořadí, poslední shoda vyhraje, priority 36–52)
+# -----------------------------------------------------------------------------
+patterns:
+  - keyword: "mask"         # priority 36
+    value: "Maskáč"
+  - keyword: "tlapk"        # priority 37
+    value: "Tlapky"
+  - keyword: "kostk"        # priority 38
+    value: "Kostka"
+  - keyword: "chevron"      # priority 39
+    value: "Chevron"
+  - keyword: "mickey"       # priority 40
+    value: "Mickey"
+  - keyword: "srd"          # priority 41
+    value: "Srdce"
+  - keywords:               # priority 42
+      - "kvě"
+      - "kytk"
+    value: "Květy"
+  - keywords:               # priority 43
+      - "auta"
+      - "cars"
+    value: "Auta"
+  - keyword: "ABST"         # priority 44
+    value: "Abstrakt"
+  - keyword: "hvě"          # priority 45
+    value: "Hvězdy"
+  - keyword: "pun"          # priority 46
+    value: "Puntík"
+  - keyword: "levand"       # priority 47
+    value: "Levandule"
+  - keyword: "jeans"        # priority 48
+    value: "Jeans"
+  - keyword: "minnie"       # priority 49
+    value: "Minnie"
+  - keywords:               # priority 50
+      - "pruh"
+      - "prou"
+    value: "Pruhy"
+  - keyword: "koč"          # priority 51
+    value: "Kočky"
+  - keywords:               # priority 52
+      - "vánoč"
+      - "vánoce"
+    value: "Vánoční"
