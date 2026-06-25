@@ -2,6 +2,7 @@
 """Transform Google Shopping feed from mamtex.cz — Mergado replacement."""
 
 import os
+import re
 import sys
 import xml.etree.ElementTree as ET
 import yaml
